@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Gift TrueMoney API</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #fff;
+    padding: 40px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+input.api-link {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #0f172a;
+    color: #38bdf8;
+    font-size: 14px;
+}
+
+button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    background: #38bdf8;
+    color: #000;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+pre {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 13px;
+}
+
+.footer {
+    opacity: 0.6;
+    font-size: 13px;
+    margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Gift TrueMoney API</h1>
+
+<div class="card">
+    <h3>API Endpoint</h3>
+
+    <input class="api-link" id="apiLink"
+        value="https://yourdomain.com/api/gifttruemoney.php" readonly>
+
+    <button onclick="copyAPI()">Copy API URL</button>
+</div>
+
+<div class="card">
+    <h3>Method</h3>
+    POST
+</div>
+
+<div class="card">
+    <h3>Required Parameters</h3>
+    mobile (string) — เบอร์โทรศัพท์<br>
+    voucher (string) — ลิงก์หรือรหัสซอง<br>
+    action (verify | redeem)
+</div>
+
+<div class="card">
+    <h3>Example: PHP</h3>
+
+<pre id="phpCode">
+&lt;?php
+
+$url = "https://yourdomain.com/api/gifttruemoney.php";
+
+$data = [
+    "mobile" => "0812345678",
+    "voucher" => "https://gift.truemoney.com/campaign/?v=XXXX",
+    "action" => "verify"
+];
+
+$ch = curl_init($url);
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => $data
+]);
+
+$response = curl_exec($ch);
+curl_close($ch);
+
+echo $response;
+</pre>
+
+<button onclick="copyCode('phpCode')">Copy PHP Code</button>
+
+</div>
+
+<div class="card">
+    <h3>Example: cURL</h3>
+
+<pre id="curlCode">
+curl -X POST https://yourdomain.com/api/gifttruemoney.php \
+-d "mobile=0812345678" \
+-d "voucher=https://gift.truemoney.com/campaign/?v=XXXX" \
+-d "action=verify"
+</pre>
+
+<button onclick="copyCode('curlCode')">Copy cURL</button>
+
+</div>
+
+<div class="card">
+    <h3>Example Response (JSON)</h3>
+
+<pre>
+{
+  "status": true,
+  "data": {
+    "status": {
+      "code": "SUCCESS"
+    },
+    "data": {
+      "amount": 50
+    }
+  }
+}
+</pre>
+
+</div>
+
+<div class="footer">
+© 2026 Gift TrueMoney API Service
+</div>
+
+</div>
+
+<script>
+function copyAPI() {
+    const copyText = document.getElementById("apiLink");
+    copyText.select();
+    document.execCommand("copy");
+    alert("Copied API URL");
+}
+
+function copyCode(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied!");
+}
+</script>
+
+</body>
+</html>
